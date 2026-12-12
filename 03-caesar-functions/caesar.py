@@ -44,15 +44,7 @@ def encrypt(message: str, key: int) -> str:
 def decrypt(ciphertext: str, key: int) -> str:
     return encrypt(ciphertext, -key)
 
-def count_Letters(message: str) -> int:
-    count: int = 0
 
-    for character in message:
-        if "A" <= character <= "Z":
-            count += 1
-        elif "a" <= character <= "z": 
-            count += 1
-    return count
 
 
 ciphertext = encrypt(message,key)
@@ -61,7 +53,6 @@ print("Ciphertext: ",ciphertext)
 plaintext = decrypt(ciphertext,key)
 print("Plaintext: ",plaintext)
 
-count = count_Letters(message)
-print("Letters hold: ", count)
+
 
 assert plaintext == message, "Round Trip is NOT Succesful!"
