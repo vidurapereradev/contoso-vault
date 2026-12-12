@@ -9,7 +9,7 @@ ciphertext: str = ""
 #Upper Case Loop
 for character in message:
     if "A" <= character <= "Z":                  # ALTERNATIVE: if character >= "A" and character <= "Z":
-        shifted: int = ord(character) + key           # Shifting the character by the key value and then get the ASCII value of the shifted character
+        shifted: int = ord(character) + key      # Shifting the character by the key value and then get the ASCII value of the shifted character
         if shifted > ord("Z"):                   # If the shifted character is greater than "Z", we need to wrap around to the beginning of the alphabet
             shifted -= ALPHABET_SIZE            
         ciphertext += chr(shifted)               # Converting the ASCII value back to a character and adding it to the ciphertext
@@ -52,3 +52,4 @@ for character in ciphertext:
 
 print("Plaintext:", plaintext)
 assert plaintext == message, "Decrypted text does not match the original message" 
+

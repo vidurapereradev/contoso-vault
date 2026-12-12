@@ -24,6 +24,3 @@ else:
             print("Delivery day: ","Delivery will be within today!" )
 
 assert 0 <=  delivery_day <= DAYS_IN_WEEK, "Delivery day must be between 0 and 7"
-
-
- 
