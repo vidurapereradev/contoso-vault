@@ -11,7 +11,7 @@ def shift_Char(character:str, key:int) -> str:
         if shifted > ord("Z"):                   #If the shifted character is greater than "Z", we need to wrap around to the beginning of the alphabet
             shifted -= ALPHABET_SIZE            
 
-        elif shifted < ord("A"):                 #If the shifted character is greater than "Z", we need to wrap around to the beginning of the alphabet
+        elif shifted < ord("A"):                 #If the shifted character is greater than "A", we need to wrap around to the beginning of the alphabet
             shifted += ALPHABET_SIZE  
 
         return chr(shifted)
@@ -22,7 +22,7 @@ def shift_Char(character:str, key:int) -> str:
             if shifted > ord("z"):                 #If the shifted character is greater than "z", we need to wrap around to the beginning of the alphabet
                 shifted -= ALPHABET_SIZE            
     
-            elif shifted < ord("a"):               #If the shifted character is greater than "z", we need to wrap around to the beginning of the alphabet
+            elif shifted < ord("a"):               #If the shifted character is greater than "a", we need to wrap around to the beginning of the alphabet
                 shifted += ALPHABET_SIZE  
     
             return chr(shifted)
