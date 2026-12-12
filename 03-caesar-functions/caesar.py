@@ -11,18 +11,18 @@ def shift_Char(character:str, key:int) -> str:
         if shifted > ord("Z"):                   #If the shifted character is greater than "Z", we need to wrap around to the beginning of the alphabet
             shifted -= ALPHABET_SIZE            
 
-        elif shifted < ord("A"):                   #If the shifted character is greater than "Z", we need to wrap around to the beginning of the alphabet
+        elif shifted < ord("A"):                 #If the shifted character is greater than "Z", we need to wrap around to the beginning of the alphabet
             shifted += ALPHABET_SIZE  
 
         return chr(shifted)
     
     #LowerCase
     elif "a" <= character <= "z":                  #ALTERNATIVE: if character >= "a" and character <= "z":
-            shifted: int = ord(character) + key      #Shifting the character by the key value and then get the ASCII value of the shifted character
-            if shifted > ord("z"):                   #If the shifted character is greater than "z", we need to wrap around to the beginning of the alphabet
+            shifted: int = ord(character) + key    #Shifting the character by the key value and then get the ASCII value of the shifted character
+            if shifted > ord("z"):                 #If the shifted character is greater than "z", we need to wrap around to the beginning of the alphabet
                 shifted -= ALPHABET_SIZE            
     
-            elif shifted < ord("a"):                   #If the shifted character is greater than "z", we need to wrap around to the beginning of the alphabet
+            elif shifted < ord("a"):               #If the shifted character is greater than "z", we need to wrap around to the beginning of the alphabet
                 shifted += ALPHABET_SIZE  
     
             return chr(shifted)
