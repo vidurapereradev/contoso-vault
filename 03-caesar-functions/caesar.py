@@ -1,34 +1,29 @@
-ALPHABET_SIZE = 26
+ALPHABET_SIZE: int = 26
 
 message: str = input("Message: ")
 key: int = int(input("Key: "))
 
-def shift_Char(character:str, key:int) -> str:
+def shift_char(character:str, key:int) -> str:
 
-   #UpperCase
-    if "A" <= character <= "Z":                  #ALTERNATIVE: if character >= "A" and character <= "Z":
-        shifted: int = ord(character) + key      #Shifting the character by the key value and then get the ASCII value of the shifted character
-        if shifted > ord("Z"):                   #If the shifted character is greater than "Z", we need to wrap around to the beginning of the alphabet
-            shifted -= ALPHABET_SIZE            
+    if not character.isalpha():
+        return character
+    if character.isupper():
+        base: str = "A"
 
-        elif shifted < ord("A"):                 #If the shifted character is greater than "A", we need to wrap around to the beginning of the alphabet
-            shifted += ALPHABET_SIZE  
+    else:
+        base: str = "a"
 
-        return chr(shifted)
+    #Calculate the position
+    position: int = ord(character) - ord(base)
     
-    #LowerCase
-    elif "a" <= character <= "z":                  #ALTERNATIVE: if character >= "a" and character <= "z":
-            shifted: int = ord(character) + key    #Shifting the character by the key value and then get the ASCII value of the shifted character
-            if shifted > ord("z"):                 #If the shifted character is greater than "z", we need to wrap around to the beginning of the alphabet
-                shifted -= ALPHABET_SIZE            
+    #Shift this position based on key, but wrap aroung using modulus
+    shifted_position: int = (position + key) % ALPHABET_SIZE
     
-            elif shifted < ord("a"):               #If the shifted character is greater than "a", we need to wrap around to the beginning of the alphabet
-                shifted += ALPHABET_SIZE  
+    #Convert the shifted position back into ciphertext 
+    shifted_character: str = chr(ord(base) + shifted_position)
     
-            return chr(shifted)
-
-    else: 
-        return character #Keep spaces unchanged
+        
+    return shifted_character
 
        
 #function for encryption
@@ -36,7 +31,7 @@ def encrypt(message: str, key: int) -> str:
     ciphertext: str = ""
     #Encryption Loop
     for character in message:
-        ciphertext += shift_Char(character,key)
+        ciphertext += shift_char(character,key)
     return ciphertext 
 
 
@@ -44,15 +39,10 @@ def encrypt(message: str, key: int) -> str:
 def decrypt(ciphertext: str, key: int) -> str:
     return encrypt(ciphertext, -key)
 
-
-
-
-ciphertext = encrypt(message,key)
+ciphertext:str  = encrypt(message,key)
 print("Ciphertext: ",ciphertext)
 
-plaintext = decrypt(ciphertext,key)
+plaintext: str = decrypt(ciphertext,key)
 print("Plaintext: ",plaintext)
-
-
 
 assert plaintext == message, "Round Trip is NOT Succesful!"
