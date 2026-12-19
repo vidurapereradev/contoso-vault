@@ -3,7 +3,8 @@ ALPHABET_SIZE: int = 26
 message: str = input("Message: ")
 key: int = int(input("Key: "))
 
-def shift_char(character:str, key:int) -> str:
+
+def shift_char(character:str, key:int) -> str: 
 
     if not character.isalpha():
         return character
@@ -13,7 +14,7 @@ def shift_char(character:str, key:int) -> str:
     else:
         base: str = "a"
 
-    #Calculate the position
+    #Calculate the position of the character 
     position: int = ord(character) - ord(base)
     
     #Shift this position based on key, but wrap aroung using modulus
@@ -39,7 +40,7 @@ def encrypt(message: str, key: int) -> str:
 def decrypt(ciphertext: str, key: int) -> str:
     return encrypt(ciphertext, -key)
 
-ciphertext:str  = encrypt(message,key)
+ciphertext: str  = encrypt(message,key)
 print("Ciphertext: ",ciphertext)
 
 plaintext: str = decrypt(ciphertext,key)
